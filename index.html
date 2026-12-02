@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>个人主页 · 农业管理与数据要素</title>
+  <meta name="description" content="农业管理与数据要素方向研究生的个人主页：研究简介、《学会使用大模型》课程学习笔记与联系方式。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+  <style>
+    /* ---------- 变量与基础 ---------- */
+    :root {
+      --bg: #f7f7f2;
+      --surface: #ffffff;
+      --surface-soft: #fbfcf8;
+      --ink: #1e2a24;
+      --ink-soft: #55625b;
+      --line: #dde3da;
+      --line-soft: #e8ece5;
+      --green: #2f5d50;
+      --green-2: #3c7a67;
+      --green-soft: #eef2ea;
+      --gold: #a97d3b;
+      --radius: 22px;
+      --shadow: 0 1px 2px rgba(30, 42, 36, .04),
+                0 24px 48px -30px rgba(30, 42, 36, .22);
+      --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      --sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 420px at 88% -8%, rgba(60, 122, 103, .07), transparent 62%),
+        radial-gradient(720px 380px at -5% 24%, rgba(169, 125, 59, .05), transparent 60%);
+      background-repeat: no-repeat;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+      background: rgba(60, 122, 103, .2);
+      color: var(--ink);
+    }
+
+    a { color: var(--green); }
+
+    :focus-visible {
+      outline: 2px solid var(--green-2);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 3rem));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 100;
+      padding: .6rem 1rem;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* ---------- 页头 ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 247, 242, .82);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(221, 227, 218, .75);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      min-height: 66px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--green);
+      color: #f6faf6;
+      font-family: var(--serif);
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .brand-text { font-size: .95rem; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+    }
+
+    nav a {
+      position: relative;
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: .9rem;
+      letter-spacing: .03em;
+      padding: .2rem 0;
+      transition: color .18s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1.5px;
+      background: var(--green);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .22s ease;
+    }
+
+    nav a:hover { color: var(--green); }
+    nav a:hover::after { transform: scaleX(1); }
+
+    /* ---------- 首屏 ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
+      align-items: center;
+      gap: 4rem;
+      padding: 5.5rem 0 4.5rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 1.15rem;
+      color: var(--gold);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 1.3rem;
+      font-family: var(--serif);
+      font-size: clamp(2.15rem, 4.6vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.36;
+      letter-spacing: .01em;
+    }
+
+    .accent {
+      color: var(--green);
+      background: linear-gradient(transparent 64%, rgba(47, 93, 80, .13) 64%);
+      padding-inline: .04em;
+    }
+
+    .lede {
+      max-width: 35em;
+      margin: 0 0 1.7rem;
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+      line-height: 1.9;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .tag {
+      padding: .28rem .78rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .6);
+      color: #4a5a51;
+      font-size: .78rem;
+      letter-spacing: .04em;
+    }
+
+    /* ---------- 首屏右侧研究档案卡 ---------- */
+    .profile-card {
+      position: relative;
+      overflow: hidden;
+      padding: 1.7rem 1.6rem 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #ffffff, var(--surface-soft));
+      box-shadow: var(--shadow);
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green), #8aab90 55%, transparent);
+    }
+
+    .card-kicker {
+      margin: 0 0 1.1rem;
+      color: #8a958e;
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .profile-card dl {
+      margin: 0;
+      display: grid;
+      gap: .95rem;
+    }
+
+    .profile-card dt {
+      color: #8a958e;
+      font-size: .7rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .profile-card dd {
+      margin: .1rem 0 0;
+      color: #33423a;
+      font-size: .92rem;
+      line-height: 1.65;
+    }
+
+    .profile-quote {
+      margin: 1.4rem 0 0;
+      padding: .15rem 0 .15rem .85rem;
+      border-left: 2px solid var(--green);
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: .92rem;
+      line-height: 1.8;
+    }
+
+    /* ---------- 通用区块 ---------- */
+    .section {
+      padding: 3.4rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: .9rem;
+      margin-bottom: 2rem;
+    }
+
+    .num {
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: .85rem;
+      letter-spacing: .1em;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    /* ---------- 关于 ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+      gap: 3.4rem;
+      align-items: start;
+    }
+
+    .prose p {
+      margin: 0 0 1.05rem;
+      color: #39463f;
+      font-size: .98rem;
+      line-height: 1.95;
+    }
+
+    .prose p:last-child { margin-bottom: 0; }
+
+    .prose strong {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .fact-card {
+      padding: 1.5rem;
+      border: 1px solid #e0e6db;
+      border-radius: 18px;
+      background: var(--green-soft);
+    }
+
+    .fact-card h3 {
+      margin: 0 0 .9rem;
+      color: #6b786f;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .fact-list {
+      display: grid;
+      gap: .72rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .fact-list li {
+      position: relative;
+      padding-left: 1.05rem;
+      color: #39463f;
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    .fact-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green-2);
+    }
+
+    /* ---------- 课程笔记卡 ---------- */
+    .notes-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .notes-head {
+      padding: 2rem 2rem 1.5rem;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--surface-soft), #fff);
+    }
+
+    .course-label {
+      margin: 0 0 .35rem;
+      color: var(--gold);
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .notes-head h3 {
+      margin: 0 0 .55rem;
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 2.4vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .course-desc {
+      max-width: 46em;
+      margin: 0 0 1rem;
+      color: var(--ink-soft);
+      font-size: .94rem;
+      line-height: 1.85;
+    }
+
+    .notes-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem 1.4rem;
+      color: #7a857e;
+      font-size: .82rem;
+    }
+
+    .notes-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+    }
+
+    .notes-meta span + span::before {
+      content: "";
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #b9c1ba;
+    }
+
+    .notes-body {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .note {
+      padding: 1.6rem 2rem 1.7rem;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .note:nth-child(-n + 2) { border-top: 0; }
+    .note:nth-child(odd) { border-right: 1px solid var(--line-soft); }
+
+    .note-index {
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: .78rem;
+      letter-spacing: .12em;
+    }
+
+    .note h4 {
+      margin: .3rem 0 .45rem;
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: .01em;
+    }
+
+    .note p {
+      margin: 0 0 .8rem;
+      color: #5c6961;
+      font-size: .89rem;
+      line-height: 1.8;
+    }
+
+    .note-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+
+    .note-tags span {
+      padding: .16rem .58rem;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: #4f6a5c;
+      font-size: .72rem;
+      letter-spacing: .03em;
+    }
+
+    .notes-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .5rem 1.5rem;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: #7a857e;
+      font-size: .8rem;
+    }
+
+    /* ---------- 联系 ---------- */
+    .contact-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      background: var(--green);
+      color: #edf4ef;
+      box-shadow: 0 26px 50px -32px rgba(30, 42, 36, .55);
+    }
+
+    .contact-card::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      bottom: -110px;
+      width: 300px;
+      height: 300px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .contact-kicker {
+      margin: 0 0 .4rem;
+      color: #b9d2c3;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .contact-card h3 {
+      margin: 0 0 .5rem;
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .contact-desc {
+      max-width: 26em;
+      margin: 0;
+      color: rgba(237, 244, 239, .78);
+      font-size: .92rem;
+      line-height: 1.8;
+    }
+
+    .contact-right { position: relative; z-index: 1; }
+
+    .email {
+      display: inline-block;
+      padding-bottom: .2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, .45);
+      color: #ffffff;
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+      letter-spacing: .02em;
+      text-decoration: none;
+      transition: border-color .2s ease, color .2s ease;
+      word-break: break-all;
+    }
+
+    .email:hover {
+      border-color: #ffffff;
+      color: #e9f3ec;
+    }
+
+    .hint {
+      margin: .6rem 0 0;
+      color: rgba(237, 244, 239, .6);
+      font-size: .78rem;
+      letter-spacing: .02em;
+    }
+
+    /* ---------- 页脚 ---------- */
+    .site-footer {
+      padding: 2.2rem 0 2.6rem;
+      color: #8a958e;
+      font-size: .8rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .4rem 1.5rem;
+    }
+
+    .footer-inner p { margin: 0; }
+
+    /* ---------- 响应式 ---------- */
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 2.4rem;
+        padding: 3.8rem 0 3.2rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 1.6rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 2rem); }
+
+      .header-inner { min-height: 60px; }
+
+      nav { gap: 1.05rem; }
+      nav a { font-size: .84rem; }
+
+      .brand-text { display: none; }
+
+      .hero { padding-top: 3rem; }
+
+      .section { padding: 2.6rem 0; }
+
+      .notes-head { padding: 1.5rem 1.3rem 1.2rem; }
+
+      .notes-body { grid-template-columns: 1fr; }
+
+      .note {
+        padding: 1.35rem 1.3rem 1.45rem;
+        border-right: 0 !important;
+      }
+
+      .note:nth-child(2) { border-top: 1px solid var(--line-soft); }
+
+      .notes-foot { padding: .9rem 1.3rem; }
+
+      .contact-card { padding: 1.8rem 1.4rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+
+    @media print {
+      body { background: #fff; }
+
+      .site-header,
+      .skip-link { display: none; }
+
+      .section { break-inside: avoid; }
+
+      .notes-card,
+      .profile-card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark" aria-hidden="true">禾</span>
+        <span class="brand-text">个人主页</span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#about">关于</a>
+        <a href="#notes">课程笔记</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Agricultural Management · Data Elements</p>
+        <h1 id="hero-title">在田野与数据之间，<br>理解农业的<span class="accent">下一步</span>。</h1>
+        <p class="lede">
+          农业管理与数据要素方向研究生。关注农业数字化、政策文本与数据治理，
+          尝试用可复现的数据方法，把田野里的问题讲清楚。
+        </p>
+        <ul class="tags" aria-label="研究关键词">
+          <li class="tag">农业管理</li>
+          <li class="tag">数据要素</li>
+          <li class="tag">农业数字化</li>
+          <li class="tag">政策文本分析</li>
+        </ul>
+      </div>
+
+      <aside class="profile-card" aria-label="研究档案">
+        <p class="card-kicker">Research Profile</p>
+        <dl>
+          <div>
+            <dt>研究领域</dt>
+            <dd>农业管理 · 数据要素</dd>
+          </div>
+          <div>
+            <dt>关注议题</dt>
+            <dd>农业数字化、政策文本、数据治理与价值评估</dd>
+          </div>
+          <div>
+            <dt>当前阶段</dt>
+            <dd>研究生在读 · 课程学习与论文准备并行</dd>
+          </div>
+        </dl>
+        <p class="profile-quote">让数据回到田野，让研究回应现实。</p>
+      </aside>
+    </section>
+
+    <section class="section wrap" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">01</span>
+        <h2 id="about-title">关于我</h2>
+      </div>
+      <div class="about-grid">
+        <div class="prose">
+          <p>
+            我是一名在读研究生，研究方向为<strong>农业管理与数据要素</strong>。相比把数据只看作分析的原料，
+            我更关心它如何作为一种新的生产要素，进入农业组织、产业链与公共政策的运行之中。
+          </p>
+          <p>
+            具体而言，我的兴趣包括：农业经营主体的数字化实践、涉农政策文本的表述与变迁、
+            数据的确权与价值评估，以及用文本分析和大模型方法处理这些问题的可能性。
+          </p>
+          <p>
+            目前正在系统学习大模型的基础原理与工程用法，希望把语言模型、文本分析与可复现的实验方法
+            带进农业经济研究。这个主页用于整理课程笔记、研究随笔与阶段性的学习记录。
+          </p>
+        </div>
+
+        <aside class="fact-card" aria-label="研究方向清单">
+          <h3>Research Interests</h3>
+          <ul class="fact-list">
+            <li>农业管理与农业数字化</li>
+            <li>数据要素与数据治理</li>
+            <li>涉农政策文本分析</li>
+            <li>大模型在社会科学中的应用</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section wrap" id="notes" aria-labelledby="notes-title">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">02</span>
+        <h2 id="notes-title">课程学习笔记</h2>
+      </div>
+
+      <article class="notes-card" aria-labelledby="course-title">
+        <header class="notes-head">
+          <p class="course-label">Course Notes · 课程学习笔记</p>
+          <h3 id="course-title">《学会使用大模型》</h3>
+          <p class="course-desc">
+            从词向量与 BERT 的原理，到 Base / Chat 模型对比、幻觉评测与 Agent 实践，
+            记录每一次可复现的实验和背后的直觉。
+          </p>
+          <div class="notes-meta">
+            <span>2026 · 学习记录</span>
+            <span>4 则笔记</span>
+            <span>关键词：词向量 · 模型评测 · Agent</span>
+          </div>
+        </header>
+
+        <div class="notes-body">
+          <section class="note" aria-labelledby="note-1">
+            <span class="note-index" aria-hidden="true">01</span>
+            <h4 id="note-1">词向量：语义从共现中来</h4>
+            <p>
+              用 Word2Vec 把词训练成向量，上下文越相似，余弦相似度越高。在小语料里，
+              动物与水果各自成簇；也直观看到，静态词向量无法区分一个词的不同含义。
+            </p>
+            <div class="note-tags">
+              <span>Word2Vec</span>
+              <span>余弦相似度</span>
+            </div>
+          </section>
+
+          <section class="note" aria-labelledby="note-2">
+            <span class="note-index" aria-hidden="true">02</span>
+            <h4 id="note-2">BERT：一个词，两个苹果</h4>
+            <p>
+              在“咬了一口苹果”与“苹果笔记本电脑”中，BERT 让同一个词得到不同的上下文向量；
+              逐层余弦的分化，正是注意力在重新分配上下文。
+            </p>
+            <div class="note-tags">
+              <span>BERT</span>
+              <span>上下文向量</span>
+            </div>
+          </section>
+
+          <section class="note" aria-labelledby="note-3">
+            <span class="note-index" aria-hidden="true">03</span>
+            <h4 id="note-3">Base 与 Chat：接话还是做事</h4>
+            <p>
+              预训练 base 模型倾向于顺着文本续写，指令版 chat 模型才会按题意回答。
+              理解这一分野，是判断模型行为、选择使用方式的起点。
+            </p>
+            <div class="note-tags">
+              <span>模型对比</span>
+              <span>指令微调</span>
+            </div>
+          </section>
+
+          <section class="note" aria-labelledby="note-4">
+            <span class="note-index" aria-hidden="true">04</span>
+            <h4 id="note-4">从评测到 Agent：把实验跑通</h4>
+            <p>
+              用首 token 熵观察模型的“自信”，比较思考开 / 关时的正确率、token 与耗时；
+              再借助 Claude Code 读写文件、运行脚本、生成图表，把需求变成可复现的流程。
+            </p>
+            <div class="note-tags">
+              <span>模型评测</span>
+              <span>推理成本</span>
+              <span>Agent</span>
+            </div>
+          </section>
+        </div>
+
+        <footer class="notes-foot">
+          <span>笔记基于课程材料包中的脚本与实验整理，数值以本地实际运行为准。</span>
+          <span>持续更新</span>
+        </footer>
+      </article>
+    </section>
+
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">03</span>
+        <h2 id="contact-title">联系</h2>
+      </div>
+
+      <div class="contact-card">
+        <div>
+          <p class="contact-kicker">Get in Touch</p>
+          <h3>欢迎交流与指正</h3>
+          <p class="contact-desc">
+            关于农业数据、文本分析或课程笔记，欢迎写信交流。邮件通常会在几个工作日内回复。
+          </p>
+        </div>
+        <div class="contact-right">
+          <a class="email" href="mailto:your-email@example.com">your-email@example.com</a>
+          <p class="hint">邮箱占位符 · 请替换为你的真实地址</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 个人主页 · 农业管理与数据要素</p>
+      <p>纯静态页面 · 无外部依赖 · 不收集访问数据</p>
+    </div>
+  </footer>
+</body>
+</html>
